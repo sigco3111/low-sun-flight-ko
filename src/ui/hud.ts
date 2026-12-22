@@ -248,8 +248,8 @@ export class Hud {
     px.label(`G ${s.g.toFixed(1)}`, lx + 7, cy + 18, green, ink)
     px.label(`R ${feet(Math.max(0, v.clearance))}`, rx - 7, cy + 18, green, ink, 1)
     if (v.combat) {
-      px.label(`MSL ${v.combat.ammo}`, lx + 7, cy + 30, green, ink)
-      px.label(`FLR ${v.combat.flares}`, lx + 7, cy + 42, green, ink)
+      px.label(`미사일 ${v.combat.ammo}`, lx + 7, cy + 30, green, ink)
+      px.label(`플레어 ${v.combat.flares}`, lx + 7, cy + 42, green, ink)
     }
   }
 
@@ -334,7 +334,7 @@ export class Hud {
               px.rect(lead.x, lead.y, 1, 1)
             }
           }
-          if (lk >= 1 && c.ammo > 0) px.label('LOCK', bore.x, bore.y + 22, RED, ink, 0.5)
+          if (lk >= 1 && c.ammo > 0) px.label('조준 완료', bore.x, bore.y + 22, RED, ink, 0.5)
         }
       }
       for (const m of c.missiles) {
@@ -348,9 +348,13 @@ export class Hud {
         }
       }
       if (c.incoming && this.frame % 20 < 13) {
-        px.label('MISSILE', w / 2, h * 0.68, RED, ink, 0.5, 2)
+        px.label('미사일 접근', w / 2, h * 0.68, RED, ink, 0.5, 2)
         px.label(
-          c.flares > 0 ? (v.touch ? 'TAP FLARE' : 'F FOR FLARES, OR ROLL') : 'ROLL NOW',
+          c.flares > 0
+            ? v.touch
+              ? '플레어를 누르세요'
+              : 'F 플레어 / Q E 회전'
+            : '기체를 회전하세요',
           w / 2,
           h * 0.68 + 18,
           paper,
@@ -359,15 +363,15 @@ export class Hud {
         )
       }
       const x = 16
-      px.label(c.wave === 0 ? 'STAND BY' : `WAVE ${c.wave}/4`, x, 16, paper, ink)
+      px.label(c.wave === 0 ? '대기' : `편대 ${c.wave}/4`, x, 16, paper, ink)
       px.label(String(c.score), w - 16, 16, paper, ink, 1, 2)
       px.colour(ink)
       px.rect(x - 1, 27, 82, 7)
       px.colour(c.health < 35 ? RED : paper)
       px.rect(x, 28, Math.ceil((80 * c.health) / 100), 5)
       if (!v.cockpit) {
-        px.label(`MSL ${c.ammo}`, x, 39, paper, ink)
-        px.label(`FLR ${c.flares}`, x + 40, 39, paper, ink)
+        px.label(`미사일 ${c.ammo}`, x, 39, paper, ink)
+        px.label(`플레어 ${c.flares}`, x + 52, 39, paper, ink)
       }
     } else if (v.race) {
       const r = v.race
@@ -394,7 +398,7 @@ export class Hud {
         )
           near = l
       }
-      px.label(`FOUND ${v.found.size}/${v.world.landmarks.length}`, w - 16, 16, paper, ink, 1)
+      px.label(`발견 ${v.found.size}/${v.world.landmarks.length}`, w - 16, 16, paper, ink, 1)
       if (near) {
         f3.copy(near.pos)
         f3.y += 60
@@ -416,7 +420,7 @@ export class Hud {
         px.label(v.message, w / 2, h * 0.24, paper, ink, 0.5, size)
     }
     const sink = v.climb < -20 && v.clearance / -v.climb < 1.6
-    if (sink && this.frame % 16 < 11) px.label('PULL UP', w / 2, h * 0.36, RED, ink, 0.5, 2)
+    if (sink && this.frame % 16 < 11) px.label('기수를 올리세요', w / 2, h * 0.36, RED, ink, 0.5, 2)
     v.hints.forEach((s, i) => {
       px.label(s, w / 2, h - 58 + i * 12 - (v.cockpit ? 0 : v.pads), paper, ink, 0.5)
     })
@@ -608,7 +612,7 @@ export class Hud {
     g.drawImage(this.scope, cx - sw / 2, bottom - sh, sw, sh)
     px.colour(AMBER)
     if (w > 90) {
-      px.text('MAP', cx - w / 2 + 4, y + 4)
+      px.text('지도', cx - w / 2 + 4, y + 4)
       px.text('1.5NM', cx + w / 2 - 4, y + 4, 1)
     }
     const blip = (at: Vector3, colour: string, size: number) => {

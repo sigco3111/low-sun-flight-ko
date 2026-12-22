@@ -1,0 +1,43 @@
+name: Deploy Low Sun Korean edition
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install packages from lockfile
+        run: corepack pnpm@10.32.1 install --frozen-lockfile
+      - name: Build for the Pages project path
+        run: corepack pnpm@10.32.1 build
+      - name: Test simulation and rendering helpers
+        run: corepack pnpm@10.32.1 test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        uses: actions/deploy-pages@v4
+        id: deployment

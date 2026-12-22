@@ -24,8 +24,8 @@ async function boot() {
   const probe = document.createElement('canvas').getContext('webgl2')
   if (!probe) {
     broken(
-      'No 3D here',
-      'This browser cannot draw the game. Try a current version of Chrome, Edge, Firefox or Safari, with hardware acceleration switched on.',
+      '3D를 사용할 수 없어요',
+      '이 브라우저에서는 게임을 그릴 수 없어요. 최신 Chrome, Edge, Firefox 또는 Safari에서 하드웨어 가속을 켜고 다시 시도해 보세요.',
     )
     return
   }
@@ -36,8 +36,8 @@ async function boot() {
     e.preventDefault()
     game.halt()
     broken(
-      'The picture was lost',
-      'The graphics card stopped answering. Reload to carry on; your records are safe.',
+      '그래픽 연결이 끊겼어요',
+      '그래픽 장치가 응답하지 않아요. 새로고침해도 비행 기록은 그대로 남아요.',
     )
   })
   const { settings } = game.save
@@ -51,20 +51,20 @@ async function boot() {
   // --- Menu ---
   const modes: Record<Mode, { name: string; line: string; record: () => string }> = {
     free: {
-      name: 'Free flight',
-      line: 'No clock. Five landmarks to find.',
-      record: () => `${game.save.found[picked]?.length ?? 0} of 5 found`,
+      name: '자유 비행',
+      line: '시간 제한 없이 명소 5곳 탐험.',
+      record: () => `${game.save.found[picked]?.length ?? 0} / 5곳 발견`,
     },
     race: {
-      name: 'Slipstream',
-      line: 'Race the gates. Low flying fills boost.',
+      name: '게이트 레이스',
+      line: '게이트 경주. 저공 비행으로 가속 충전.',
       record: () =>
-        game.save.best[picked] ? `Best ${formatTime(game.save.best[picked]!.time)}` : 'No time yet',
+        game.save.best[picked] ? `최고 ${formatTime(game.save.best[picked]!.time)}` : '기록 없음',
     },
     sortie: {
-      name: 'Sortie',
-      line: 'Four waves. Their ace comes last.',
-      record: () => (game.save.score[picked] ? `Best ${game.save.score[picked]}` : 'Not flown yet'),
+      name: '공중전',
+      line: '적 편대 4차례. 마지막에는 에이스.',
+      record: () => (game.save.score[picked] ? `최고 ${game.save.score[picked]}` : '기록 없음'),
     },
   }
   const mapButtons = MAP_IDS.map((id, i) => {
@@ -161,16 +161,16 @@ async function boot() {
       const race = result.mode === 'race'
       $('result-title').textContent = race
         ? result.record
-          ? 'New best'
-          : 'Finished'
+          ? '최고 기록 갱신'
+          : '레이스 완료'
         : result.won
-          ? 'Sky is yours'
-          : 'Shot down'
+          ? '공중전 승리'
+          : '격추당했어요'
       $('result-figure').textContent = race ? formatTime(result.time!) : String(result.score)
-      const missed = result.missed ? `${result.missed} missed. ` : ''
+      const missed = result.missed ? `${result.missed}개 놓침. ` : ''
       $('result-note').textContent = race
-        ? `${missed}${result.record ? 'Your ghost will fly this run next time.' : `Your best is ${formatTime(result.best!)}.`}`
-        : `${result.kills} shot down. ${result.record ? 'Your best yet.' : `Your best is ${result.best}.`}`
+        ? `${missed}${result.record ? '다음 비행에는 이 기록의 고스트가 나타나요.' : `최고 기록: ${formatTime(result.best!)}.`}`
+        : `${result.kills}기 격추. ${result.record ? '최고 점수를 갱신했어요.' : `최고 기록: ${result.best}.`}`
       $('retry').focus()
     }
   }
@@ -256,7 +256,10 @@ async function boot() {
     await choose(picked)
   } catch (error) {
     console.error(error)
-    broken('Could not load', 'Something did not arrive. Check your connection and reload.')
+    broken(
+      '불러오지 못했어요',
+      '일부 데이터를 받지 못했어요. 인터넷 연결을 확인하고 새로고침하세요.',
+    )
     return
   }
   $('loading').hidden = true

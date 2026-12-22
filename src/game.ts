@@ -35,6 +35,7 @@ import {
 import { GHOST_RATE, GHOST_STRIDE, Race, slipstreamGain } from './sim/race'
 import { Hud, PANEL } from './ui/hud'
 import type { MapId } from './world/maps'
+import { landmarkNameKo } from './world/maps'
 import { Stage } from './world/stage'
 import { CEILING, clearance, heightAt, PLAY_RADIUS } from './world/world'
 
@@ -240,8 +241,8 @@ export class Game {
     this.setPhase('flying')
     const say = {
       free: this.stage.world.def.name,
-      race: 'Fly low to fill boost',
-      sortie: 'Four waves inbound',
+      race: '낮게 날아 가속을 충전하세요',
+      sortie: '네 차례의 적 편대가 접근 중',
     }[mode]
     this.say(say, 3.5)
     void this.wipe(0)
@@ -378,7 +379,7 @@ export class Game {
       Object.assign(c, this.input.controls)
       this.input.controls.roll = 0
       if (boundaryAssist(s, c, PLAY_RADIUS, CEILING) > 0.3 && this.messageTime <= 0)
-        this.say('Turning back', 1.5)
+        this.say('비행 구역으로 복귀', 1.5)
     }
     const rolling = s.rollTime > 0
     stepFlight(s, c, dt)
@@ -410,7 +411,7 @@ export class Game {
         }
       } else if (r === 'missed') {
         this.audio.miss()
-        this.say(`Missed, +${Race.penalty} seconds`, 1.6)
+        this.say(`게이트 놓침 +${Race.penalty}초`, 1.6)
       }
       if (this.race.started) {
         this.recordClock -= dt
@@ -439,8 +440,8 @@ export class Game {
       this.audio.found()
       this.say(
         list.length + 1 === this.stage.world.landmarks.length
-          ? `${l.name}. That is all five`
-          : l.name,
+          ? `${landmarkNameKo(l.name)}. 모두 발견!`
+          : landmarkNameKo(l.name),
         4,
       )
       return
@@ -493,11 +494,11 @@ export class Game {
       } else if (e.type === 'kill') {
         this.stage.particles.explode(e.pos, e.kind === 'drum' ? 2 : 1.3)
         this.audio.explode(clamp(1.2 - e.pos.distanceTo(s.pos) / 2600, 0.25, 1))
-        this.say(e.kind === 'ace' ? 'Ace down' : 'Splash one', 1.4)
+        this.say(e.kind === 'ace' ? '에이스 격추' : '적기 격추', 1.4)
       } else if (e.type === 'wave')
-        this.say(e.wave === 4 ? 'The ace is here' : `Wave ${e.wave}`, 2.4)
+        this.say(e.wave === 4 ? '에이스 등장' : `적 편대 ${e.wave}차`, 2.4)
       else if (e.type === 'won') {
-        this.say('Sky is yours', 3)
+        this.say('공중전 승리', 3)
         this.endTime = 2.6
       } else if (e.type === 'lost') this.crash()
     }
@@ -559,7 +560,7 @@ export class Game {
     if (record)
       this.save.best[this.map] = { time: r.time, splits: [...r.splits], ghost: [...this.recording] }
     writeSave(this.save)
-    this.say(record ? 'New best' : 'Finished', 3)
+    this.say(record ? '최고 기록 갱신' : '레이스 완료', 3)
     this.endTime = 2
     this.pending = {
       mode: 'race',
@@ -750,9 +751,9 @@ export class Game {
       this.save.taught = true
       writeSave(this.save)
     }
-    if (this.input.usingTouch) return ['DRAG ANYWHERE TO STEER']
-    const list = ['MOUSE OR WASD TO STEER', 'SHIFT BOOST   SPACE BRAKE   Q E ROLL   C COCKPIT']
-    if (this.mode === 'sortie') list.push('LEFT CLICK GUNS   RIGHT CLICK MISSILE   F FLARES')
+    if (this.input.usingTouch) return ['화면을 끌어 비행 방향 조종']
+    const list = ['마우스 / WASD 조종', 'SHIFT 가속  SPACE 감속  Q/E 회전  C 조종석']
+    if (this.mode === 'sortie') list.push('왼쪽 클릭 기관포  오른쪽 클릭 미사일  F 플레어')
     return list
   }
 

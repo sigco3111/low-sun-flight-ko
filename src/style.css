@@ -1,4 +1,11 @@
 @font-face {
+  font-family: LowSunKorean;
+  src: url("/fonts/galmuri11.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
   font-family: Handjet;
   src: url("/fonts/handjet.woff2") format("woff2");
   font-weight: 100 900;
@@ -11,7 +18,8 @@
   --soft: color-mix(in srgb, var(--paper) 78%, var(--ink));
   --edge: clamp(16px, 3.4vw, 48px);
   font:
-    400 18px / 1.35 Handjet,
+    400 18px / 1.42 LowSunKorean,
+    Handjet,
     ui-monospace,
     monospace;
   font-variation-settings: "ELSH" 2;
@@ -106,7 +114,7 @@ button:active {
 h1,
 h2 {
   font-weight: 500;
-  line-height: 0.86;
+  line-height: 1.15;
   text-wrap: balance;
 }
 h2 {
@@ -121,7 +129,7 @@ h2 {
 }
 .title {
   font-size: clamp(72px, 14vw, 128px);
-  line-height: 0.86;
+  line-height: 1.15;
   font-weight: 500;
 }
 .bar {
@@ -156,7 +164,7 @@ h2 {
   color: var(--paper);
 }
 .plate h1 {
-  font-size: clamp(64px, 11vw, 128px);
+  font-size: clamp(52px, 8.5vw, 112px);
   margin-left: -4px;
 }
 /* One hard pixel of shade, cut like the letters, keeps type readable on any sky. */
@@ -414,7 +422,7 @@ input:checked:is([type="checkbox"], [type="radio"]) {
     margin-top: 8px;
   }
   .plate h1 {
-    font-size: clamp(56px, 17vw, 96px);
+    font-size: clamp(36px, 11vw, 76px);
   }
   .quiet {
     justify-self: start;
@@ -456,5 +464,36 @@ input:checked:is([type="checkbox"], [type="radio"]) {
   }
   button:active {
     translate: none;
+  }
+}
+
+.wordmark span {
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+.modes strong {
+  font-size: clamp(18px, 2.5vw, 28px);
+}
+@media (max-width: 860px) {
+  .maps button {
+    font-size: 18px;
+  }
+  .modes strong {
+    font-size: clamp(15px, 4.3vw, 24px);
+  }
+  .modes span {
+    font-size: 14px;
+  }
+}
+.plate p,
+.modes span {
+  word-break: keep-all;
+}
+.modes strong {
+  word-break: keep-all;
+}
+@media (max-width: 365px) {
+  .modes button {
+    padding-inline: 7px;
   }
 }

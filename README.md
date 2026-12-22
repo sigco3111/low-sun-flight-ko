@@ -1,120 +1,119 @@
-# Low Sun
+# 로우 선: 제트 비행
 
-A jet game set inside oil paintings, played in your browser. Four places, each at one hour of
-the day, seen through a 1990s flight-sim screen.
+노을에 물든 군도, 아침의 소금 협곡, 오로라 아래의 피오르, 폭풍이 몰아치는 화산 해안을 제트기로 나는 3D 브라우저 게임입니다. 유화풍 풍경과 굵은 픽셀 계기판은 1990년대 비행 시뮬레이션 화면을 떠올리게 합니다.
 
-**[Play it now](https://low-sun-game.vercel.app/)**, nothing to install.
+[**한국어판 플레이**](https://sigco3111.github.io/low-sun-flight-ko/) · [원작 플레이](https://low-sun-game.vercel.app/) · [원작 저장소](https://github.com/Tanveer-rajpurohit/low-sun) · [영문 README](README.en.md)
 
-![Shooting down an enemy jet over the autumn hills of Ember Isles](docs/sortie.png)
+> **비공식 한국어판입니다.** 네 지역과 스무 명소의 이름, 메뉴·도움말·설정·결과·터치 버튼, 비행 중의 캔버스 HUD를 한국어로 옮겼습니다. 원작의 비행 규칙, 지도와 모델, 음향은 그대로입니다. 프로젝트 자체의 라이선스는 원본에서 확인되지 않았습니다. 자세한 내용은 [원작 및 라이선스](#원작-및-라이선스)를 참고하세요.
 
-Built with **Claude Opus 5.6** at medium effort, in Claude Code, from one prompt and one question
-about scope. [How it was made](#how-it-was-made) is below.
+![잿불 군도 위를 나는 제트기와 한국어 지역·모드 선택 화면](docs/ko-menu.jpg)
 
-## Four maps
+## 비행 지역과 모드
 
-| | |
-|---|---|
-| ![Autumn forest and dark blue water](docs/ember.png) | ![Red canyon walls over turquoise water](docs/saltglass.png) |
-| **Ember Isles.** Autumn islands at sunset. | **Saltglass.** Flooded salt canyons in the morning. |
-| ![A dark fjord with snowy peaks and an aurora](docs/fjord.png) | ![A river of lava through green jungle](docs/cinder.png) |
-| **Hollow Fjord.** Blue hour, under an aurora. | **Cinder Coast.** A volcano, jungle and rain at dusk. |
+| 지역 | 시간과 풍경 |
+| --- | --- |
+| **잿불 군도** (Ember Isles) | 노을, 가을 숲과 바다 아치 |
+| **소금유리 협곡** (Saltglass) | 아침, 물에 잠긴 협곡과 붉은 절벽 |
+| **할로 피오르** (Hollow Fjord) | 푸른 황혼, 설산과 어두운 수면 위로 번지는 오로라 |
+| **잿빛 해안** (Cinder Coast) | 폭풍 저녁, 정글과 분화구 사이를 흐르는 용암 |
 
-## Three ways to fly
+- **자유 비행**: 시간 제한 없이 각 지역의 명소 5곳을 찾아보세요. 화면의 `?` 표시와 조종석 지도가 아직 찾지 못한 명소로 안내합니다.
+- **게이트 레이스**: 게이트 24개를 지나 기록에 도전합니다. 저공 비행으로 가속을 채우고, 최고 기록을 세우면 다음 비행에서 그 궤적을 고스트로 볼 수 있습니다.
+- **공중전**: 네 차례의 적 편대에 맞섭니다. 기동력이 높은 적기, 느리지만 튼튼한 적기, 마지막 편대의 에이스가 서로 다르게 움직입니다.
 
-- **Free flight.** No clock. Five landmarks to find on every map.
-- **Slipstream.** Race 24 gates. Flying low fills your boost, and your best run comes back as a ghost.
-- **Sortie.** Guns, lock-on missiles and flares against four waves, with an ace in the last one.
+## 한국어판 실행 화면
 
-| | |
-|---|---|
-| ![Flying at a striped gate under a sea arch](docs/race.png) | ![Cockpit with green glass, dials and amber radar](docs/cockpit.png) |
-| **Slipstream**, lined up on a gate. | **The cockpit.** The amber radar scans the real land ahead. |
+아래 이미지는 영어 원작 자료가 아니라 한국어 빌드를 Chromium에서 직접 실행해 찍었습니다.
 
-## Play
+| 자유 비행 · 외부 시점 | 조종석 · 지형 표시와 계기 |
+| --- | --- |
+| ![한국어 HUD와 기체가 보이는 외부 시점](docs/ko-free.jpg) | ![조종석 계기와 한국어 HUD가 보이는 자유 비행](docs/ko-cockpit.jpg) |
 
-The quickest way is the [live game](https://low-sun-game.vercel.app/). To run it yourself, you need Node 22, [pnpm](https://pnpm.io) and a browser with WebGL2. It was tested in Chrome.
+<details>
+<summary>모바일 메뉴 화면 보기</summary>
 
-```bash
-git clone https://github.com/Tanveer-rajpurohit/low-sun.git
-cd low-sun
-pnpm install
-pnpm dev
-```
+<img src="docs/ko-mobile.jpg" alt="Pixel 7 크기의 한국어 지역 및 비행 모드 선택 메뉴" width="320">
 
-Then open http://localhost:5180.
+</details>
 
-| Action | Keyboard and mouse | Gamepad |
-|---|---|---|
-| Steer | Mouse, or WASD | Left stick |
-| Boost / brake | Shift / Space | Right / left trigger |
-| Roll left / right | Q / E | Left / right bumper |
-| Guns / missile / flares | Left click / right click / F | A / B / X |
-| Cockpit view | C | Y |
-| Pause | P or Esc | Start |
-| Start over / mute | R / M | |
+## 조작
 
-On a phone, drag to steer and use the buttons on screen.
+| 동작 | 키보드와 마우스 | 게임패드 표준 배열 |
+| --- | --- | --- |
+| 기체 조종 | 마우스 이동 / `W A S D` | 왼쪽 스틱 |
+| 가속 / 감속 | `Shift` / `Space` | 오른쪽 / 왼쪽 트리거 |
+| 좌우 회전 | `Q` / `E` | 왼쪽 / 오른쪽 범퍼 |
+| 기관포 / 미사일 / 플레어 | 왼쪽 클릭 또는 `J` / 오른쪽 클릭 또는 `K` / `F` | `A` / `B` / `X` |
+| 조종석과 외부 시점 전환 | `C` | `Y` |
+| 일시 정지 | `P` / `Esc` | `Start` |
+| 다시 시작 / 음소거 | `R` / `M` | 일시 정지 메뉴 / 설정 |
 
-## How it works
+터치 화면에서는 비행 화면을 끌어 조종하고 하단 버튼을 씁니다. 화질 설정은 자동·높음·중간·낮음 중에서 고를 수 있습니다. 키보드로는 지역 선택 목록에서 방향키를 사용할 수 있습니다.
 
-- **The paint is on the world, not on the screen.** Full-screen paint filters flicker when the
-  camera moves fast. Here the brush strokes are fixed to the hills, trees and clouds.
-- **Real chunky pixels.** The scene is drawn at a low resolution and enlarged. Anything
-  see-through, such as clouds, spray and trails, is drawn with ordered dots.
-- **The rules know nothing about the graphics.** Flight, racing and combat run at a fixed 120
-  steps a second, so the jet handles the same on slow and fast screens and can be tested without a
-  browser.
-- **What you see is what you hit.** Buildings are drawn and collided with from the same list.
-- **Almost everything is made here.** Land comes from code, the jets from a Blender script, and all
-  sound is synthesised. Players download one library (three.js) and one font.
+## 구현된 시스템 상세
+
+### 비행, 경계와 충돌
+
+- [비행 규칙](src/sim/flight.ts)은 `1/120초` 간격으로 진행합니다. 프레임 사이에서는 화면을 보간하므로, 화면이 그려지는 속도에 따라 비행 규칙이 바뀌지 않습니다. 조종 입력은 기수 방향과 기체 기울기에 반영되며, 구르기 지속 시간은 0.65초입니다.
+- [비행 구역](src/world/world.ts)의 기준 반경은 4,900m, 상한은 1,500m입니다. 경계에 가까워지면 조종 방향에 복귀 보조가 섞입니다. 지형과 주변 구조물에서 계산한 여유 높이가 기체 기준값보다 작아지면 충돌합니다.
+- 추락 애니메이션 뒤에는 안전한 높이에서 재개할 수 있습니다. 공중전에서는 충돌에 따른 피해를 받기 때문에, 전투 중에 추락을 반복해도 결과에는 영향이 있습니다.
+
+### 탐험, 레이스와 공중전
+
+| 시스템 | 코드에서 확인한 동작 |
+| --- | --- |
+| **명소 발견** | 기체가 명소 반경 380m에 들어서면 처음 한 번만 발견으로 기록합니다. 발견한 수와 한국어 명소명이 HUD에 표시됩니다. 화면의 한글명과 저장에 쓰는 원래 이름은 분리되어 있습니다. |
+| **게이트와 시간** | 한 시뮬레이션 단계 전후의 위치가 게이트 평면을 지났는지 확인합니다. 범위 밖으로 지나면 3초가 추가됩니다. 중간 기록은 최고 기록의 같은 게이트와 비교됩니다. |
+| **저공 가속** | 장애물과 지형에 대한 여유 높이가 70m 이상이면 저공 보너스가 없습니다. 12m 이하에서 가장 많이 채워지며, 그 사이에서는 높아질수록 충전량이 제곱 비율로 줄어듭니다. 통과한 게이트도 가속을 보충합니다. |
+| **고스트** | 최고 비행의 위치와 기체 회전을 초당 10번 기록합니다. 새 최고 기록이 생길 때 시간·구간 기록·고스트를 함께 바꾸고, 다음 레이스에서 재생합니다. |
+| **편대와 점수** | [편대 구성](src/sim/combat.ts)은 3 → 5 → 5 → 3기(마지막 편대에 에이스 포함)입니다. 적기 종류에 따라 점수와 체력, 속도가 달라집니다. 피격·격추·편대 등장은 별도 이벤트로 HUD, 음향, 효과에 전달됩니다. |
+| **무장과 경보** | 기관포, 조준이 완료된 뒤 쓰는 미사일, 날아오는 미사일을 유인하는 플레어가 있습니다. HUD에 잔량·조준 완료·접근 경고와 회피 방법을 표시합니다. |
+
+### 설정과 저장
+
+[로컬 저장](src/core/save.ts)에는 지도별 발견 목록, 레이스 최고 기록과 고스트, 공중전 최고 점수, 음량·감도·축 반전·화질 설정이 들어갑니다. 저장소를 막은 브라우저에서는 게임은 실행되지만 기록이 남지 않을 수 있습니다. 온라인 계정이나 순위 서버는 필요하지 않습니다.
+
+## 기술 상세
+
+- **TypeScript + Three.js + WebGL2**: TypeScript가 게임 로직을, Three.js와 셰이더가 풍경·기체·효과를 그립니다. [Vite](vite.config.ts)는 `base: './'`로 빌드하므로 Pages의 저장소 하위 경로에서도 모델과 폰트가 함께 로드됩니다.
+- **작은 렌더 타깃과 정수 확대**: [렌더 파이프라인](src/render/pipeline.ts)이 목표 높이 400픽셀(높음·중간) 또는 300픽셀(낮음)의 화면을 만든 뒤 큰 픽셀로 늘립니다. 높음은 픽셀 한 변당 두 번 샘플링하고, 낮음은 나무 밀도를 낮추고 반사를 끕니다. 자동 화질은 프레임 상태에 따라 단계를 낮춥니다.
+- **세계에 붙는 붓결**: 붓자국을 최종 화면 전체의 필터로 덮지 않고 지형·구조물의 표면에 붙입니다. 투명 효과와 장면 전환에는 규칙적인 도트 패턴을 사용해 픽셀 화면의 결을 유지합니다.
+- **절차 생성과 공통 충돌 기하**: 지역별 시드가 지형과 배치에 쓰입니다. `1024 × 1024` 높이장과 구조물 좌표를 바탕으로 자연 지형과 건물을 배치하고, 건물의 표현에 사용되는 부품 목록을 충돌 판정에도 사용합니다.
+- **GLB와 화면 계기**: 네 가지 기체의 GLB 모델을 로컬 정적 파일에서 불러오고, 원작의 Blender 스크립트가 모델 생성을 담당합니다. 별도의 Canvas 2D HUD가 방위·속도·고도·게이트와 경고를 그립니다. 조종석 지도는 앞쪽 지형의 높이를 표본으로 삼아 그립니다.
+- **한글 픽셀 글자**: 메뉴는 Galmuri11, HUD는 Galmuri9에서 필요한 한글 비트맵 조각만 사용합니다. 원작의 영문·숫자 비트맵은 유지하고, 한글 한 칸의 폭을 따로 계산해 중앙 및 우측 정렬을 맞췄습니다. `KT`, `FT`, `NM`, `RPM` 등 좁은 계기의 단위·약어는 원문을 유지했습니다.
+- **합성 음향**: [Web Audio](src/audio/audio.ts)로 엔진, 경보, 타격과 지역 음악을 만듭니다. 배경음이나 효과음을 별도 오디오 파일로 내려받지 않습니다.
 
 ```text
-src/sim      flight, race and combat rules
-src/world    the four maps, land, water, forest, weather, landmarks
-src/render   shaders, brush textures, the pixel pipeline
-src/jet      the aircraft and their moving parts
-src/ui       HUD, cockpit and pixel lettering
-src/audio    engine, weapons, warnings and music
-blender      the script that builds the jets
+src/main.ts      메뉴, 일시 정지, 설정, 결과와 터치 입력 연결
+src/game.ts      게임 상태 전환, 고정 스텝, 시점, 기록과 이벤트 연결
+src/sim          비행·레이스·공중전 규칙
+src/world        지역, 높이장, 자연·날씨, 명소와 충돌 구조물
+src/render       재질과 셰이더, 픽셀 렌더링과 효과
+src/ui           HUD, 계기, 조종석 지도와 비트맵 글자
+src/audio        지역 음악과 게임 이벤트의 합성 음향
+blender          기체 모델 생성 스크립트
+public           글꼴과 GLB 모델
 ```
 
-On an RTX 2050 at 1920x1080 and High quality, a frame took a median of 2.5 to 3.9 ms depending on
-the map. On slower machines the picture quality steps down by itself.
+## 설치와 검증
 
-## How it was made
+Node.js 22, pnpm, WebGL2를 지원하는 브라우저가 필요합니다.
 
-The starting point was a short reel of a painterly flight sim by alex2learn, and a prompt asking
-for a full game in that spirit: different maps, neat code, research first. Claude asked one
-question, how big to go. The answer was "full game". Claude then wrote the code and tests.
-
-The setup did a lot of the work. It is a set of standing instructions, skills and tools that make
-the model follow the same steps each time:
-
-1. **Research first.** What makes painterly shaders flicker, and how other flight games handle the
-   camera. This is what ruled out the full-screen filter.
-2. **Write the goals down.** Eleven goals in [SPEC.md](SPEC.md), each with its own check, and the
-   look in [DESIGN.md](DESIGN.md).
-3. **Test the rules.** Flight, race, combat and world generation have unit tests, and browser tests
-   play each mode.
-4. **Look at it.** The model opened the game in Chrome, took screenshots and fixed what looked wrong.
-5. **Get a second opinion.** A fresh agent that had not written the code compared it with the spec.
-
-One prompt does not mean right first time. That review found 15 problems, including lost roll
-presses on fast screens, buildings you could fly through, and rain that was promised but missing.
-All were fixed before the first commit. The commits were split by part afterwards, to make the code
-easier to read.
-
-## Checks
-
-```bash
-pnpm test       # 60 unit tests
-pnpm e2e        # browser tests at desktop and phone size, needs Chrome installed
-pnpm typecheck
-pnpm lint
+```sh
+git clone https://github.com/sigco3111/low-sun-flight-ko.git
+cd low-sun-flight-ko
+pnpm install --frozen-lockfile
+pnpm dev                 # http://localhost:5180
+pnpm build               # 타입 검사 + 정적 dist/ 빌드
+pnpm test                # 단위 테스트
+pnpm e2e                 # 브라우저 테스트, 원본 설정은 Chrome 필요
 ```
 
-## Credits
+- **확인한 것**: 정적 빌드, 단위 테스트 60개, 네 지역 선택과 로딩, 세 비행 모드 진입, 일시 정지·설정·조종석 전환. Pixel 7 화면 에뮬레이션에서 메뉴와 터치 시작·일시 정지를 확인했습니다.
+- **별도 확인이 필요한 것**: 실제 모바일 기기와 물리 게임패드, 여러 GPU에서의 성능, 스피커에서 들리는 합성 음향. 모든 지도에서 모든 명소를 사람이 발견하거나 세 모드를 끝까지 비행하지는 않았습니다.
 
-The look is inspired by a reel by alex2learn. No files from it were used. The lettering is
-[Handjet](https://fonts.google.com/specimen/Handjet), under the
-[SIL Open Font License](public/fonts/Handjet-OFL.txt).
+## 원작 및 라이선스
+
+- **원작**: Tanveer-rajpurohit의 [Low Sun](https://github.com/Tanveer-rajpurohit/low-sun). 풍경, 비행 규칙, 모델, 음향과 원본 문서는 원작을 따릅니다. 원작 README에는 alex2learn의 비행 영상에서 시각적 영감을 받았으며 영상의 파일을 사용하지 않았다고 적혀 있습니다.
+- **프로젝트 라이선스**: 원작 저장소에서 프로젝트 전체에 적용되는 라이선스를 확인하지 못했습니다. 공개 포크나 출처 표기는 수정·재배포 허락을 대신하지 않습니다. 이 한국어판은 공식 번역본이 아니며 프로젝트 전체에 새 오픈소스 라이선스를 부여하지 않습니다. 권리자가 내려 달라고 요청하면 공개를 중단합니다.
+- **폰트**: 원작 [Handjet의 OFL](public/fonts/Handjet-OFL.txt)을 유지합니다. 한국어 메뉴의 Galmuri11과 HUD용 Galmuri9 비트맵은 Lee Minseo의 [Galmuri](https://github.com/quiple/galmuri) v2.40.4를 사용하며 [SIL OFL 1.1 문서](public/fonts/Galmuri-OFL.txt)를 함께 제공합니다. 이 글꼴 라이선스는 게임 전체에는 적용되지 않습니다.

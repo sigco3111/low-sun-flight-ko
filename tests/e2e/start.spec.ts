@@ -1,10 +1,10 @@
 import { expect, test } from './help'
 
 const PLACES = [
-  ['ember', 'Ember Isles'],
-  ['saltglass', 'Saltglass'],
-  ['fjord', 'Hollow Fjord'],
-  ['cinder', 'Cinder Coast'],
+  ['ember', '잿불 군도'],
+  ['saltglass', '소금유리 협곡'],
+  ['fjord', '할로 피오르'],
+  ['cinder', '잿빛 해안'],
 ] as const
 
 for (const [id, name] of PLACES) {
@@ -19,7 +19,7 @@ for (const [id, name] of PLACES) {
       id,
       { timeout: 40000 },
     )
-    await page.getByRole('button', { name: /Free flight/ }).click()
+    await page.getByRole('button', { name: /자유 비행/ }).click()
     await page.waitForFunction(() => window.lowSun.phase === 'flying')
     const moved = await page.evaluate(async () => {
       const from = window.lowSun.flight.pos.clone()

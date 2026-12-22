@@ -52,10 +52,10 @@ test('pause, resume and leave', async ({ page }) => {
 test('settings and sound are remembered', async ({ page }) => {
   await openMenu(page)
   await page.locator('#open-settings').click()
-  await page.getByLabel('Pull back to climb').check()
-  await page.getByLabel('Low', { exact: true }).check()
+  await page.getByLabel('조종간을 당겨 상승').check()
+  await page.getByLabel('낮음', { exact: true }).check()
   await page.getByLabel('Volume').fill('0.3')
-  await page.getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('button', { name: '완료' }).click()
   await expect.poll(() => page.evaluate(() => window.lowSun.audio.running)).toBe(true)
   await page.keyboard.press('m')
   await openMenu(page)
@@ -134,7 +134,7 @@ test('losing the graphics card mid-flight frees the mouse and stops the game', a
 }) => {
   await fly(page, 'free')
   await page.evaluate(() => window.lowSun.pipe.renderer.forceContextLoss())
-  await expect(page.getByRole('alert')).toContainText('The picture was lost')
+  await expect(page.getByRole('alert')).toContainText('그래픽 연결이 끊겼어요')
   expect(await page.evaluate(() => document.pointerLockElement === null)).toBe(true)
   await page.keyboard.press('p')
   await expect(page.locator('#paused')).toBeHidden()
@@ -155,13 +155,13 @@ test('explains itself without WebGL2', async ({ page }) => {
     } as typeof real
   })
   await page.goto('/')
-  await expect(page.getByRole('alert')).toContainText('No 3D here')
+  await expect(page.getByRole('alert')).toContainText('3D를 사용할 수 없어요')
 })
 
 test('offers a reload when the graphics card drops out', async ({ page, errors }) => {
   await openMenu(page)
   await page.evaluate(() => window.lowSun.pipe.renderer.forceContextLoss())
-  await expect(page.getByRole('alert')).toContainText('The picture was lost')
+  await expect(page.getByRole('alert')).toContainText('그래픽 연결이 끊겼어요')
   errors.length = 0
 })
 

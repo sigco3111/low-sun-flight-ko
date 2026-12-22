@@ -98,9 +98,9 @@ function domes(x: number, z: number, cell: number, n: Noise, density: number) {
 export const MAPS: Record<MapId, MapDef> = {
   ember: {
     id: 'ember',
-    name: 'Ember Isles',
-    hour: 'Sunset',
-    blurb: 'Autumn islands and sea arches. Fly the river home.',
+    name: '잿불 군도',
+    hour: '노을',
+    blurb: '가을빛 섬과 바다 아치. 강을 따라 비행하세요.',
     seed: 1107,
     route: [
       [0, 3600, 240, -26, 45],
@@ -180,9 +180,9 @@ export const MAPS: Record<MapId, MapDef> = {
 
   saltglass: {
     id: 'saltglass',
-    name: 'Saltglass',
-    hour: 'Morning',
-    blurb: 'Coral mesas on a mirror. The slots are narrower than they look.',
+    name: '소금유리 협곡',
+    hour: '아침',
+    blurb: '거울 같은 물 위로 산호빛 절벽이 솟아 있어요. 좁은 틈을 조심하세요.',
     seed: 2203,
     route: [
       [0, 3700, 320, -4, 30],
@@ -266,9 +266,9 @@ export const MAPS: Record<MapId, MapDef> = {
 
   fjord: {
     id: 'fjord',
-    name: 'Hollow Fjord',
-    hour: 'Blue hour',
-    blurb: 'Black water between ice walls. Lights on below, aurora above.',
+    name: '할로 피오르',
+    hour: '푸른 황혼',
+    blurb: '얼음 절벽 사이 검은 물결. 아래엔 마을 불빛, 위엔 오로라가 펼쳐져요.',
     seed: 3319,
     route: [
       [300, 3900, 260, -40, 42],
@@ -350,9 +350,9 @@ export const MAPS: Record<MapId, MapDef> = {
 
   cinder: {
     id: 'cinder',
-    name: 'Cinder Coast',
-    hour: 'Storm dusk',
-    blurb: 'Over the rim, into the crater, out along the lava.',
+    name: '잿빛 해안',
+    hour: '폭풍 저녁',
+    blurb: '산마루를 넘어 분화구로 들어가 용암 물길을 따라 나오세요.',
     seed: 4421,
     route: [
       [-400, 3800, 260, -26, 42],
@@ -450,3 +450,29 @@ export const MAPS: Record<MapId, MapDef> = {
 }
 
 export const MAP_IDS = Object.keys(MAPS) as MapId[]
+
+/** Display names only; English names remain the stable discovery/save keys. */
+const landmarkNamesKo: Record<string, string> = {
+  'The Last Light': '마지막 등불',
+  'Kettle Village': '케틀 마을',
+  'Wreck of the Marigold': '메리골드호 난파선',
+  'Three Mills': '세 풍차',
+  'The Listening Stones': '귀 기울이는 바위',
+  'The Colossus': '거상',
+  'Salt Works': '염전',
+  'The Dry Ship': '마른 땅의 배',
+  'Sun Temple': '태양 신전',
+  'Glass Observatory': '유리 천문대',
+  Lanternhavn: '랜턴하운',
+  'Keeper of the Narrows': '해협의 수호자',
+  'Iced-in Trawler': '얼어붙은 어선',
+  'Hall of the Old King': '옛 왕의 전당',
+  'Aurora Station': '오로라 관측소',
+  'Temple in the Green': '녹음 속 신전',
+  'Ash Harbour': '잿빛 항구',
+  'The Drowned Freighter': '가라앉은 화물선',
+  'Smoke Watch': '연기 관측소',
+  'The Basalt King': '현무암 왕',
+}
+
+export const landmarkNameKo = (id: string) => landmarkNamesKo[id] ?? id

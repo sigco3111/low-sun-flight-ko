@@ -14,5 +14,5 @@ test('a landmark is found by flying near it and stays found', async ({ page }) =
   })
   expect(name).toBeTruthy()
   await openMenu(page)
-  await expect(page.locator('[data-mode=free]')).toContainText('1 of 5 found')
+  await expect(page.locator('[data-mode=free]')).toContainText('1 / 5곳 발견')
 })

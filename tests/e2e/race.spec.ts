@@ -9,11 +9,11 @@ test('finish a race, keep the time, then race the ghost', async ({ page }) => {
     window.lowSun.advance(150)
   })
   await expect(page.locator('#results')).toBeVisible()
-  await expect(page.locator('#result-title')).toHaveText('New best')
+  await expect(page.locator('#result-title')).toHaveText('최고 기록 갱신')
   const time = (await page.locator('#result-figure').textContent())!
   expect(time).toMatch(/^\d:\d\d\.\d\d$/)
   await openMenu(page)
-  await expect(page.locator('[data-mode=race]')).toContainText(`Best ${time}`)
+  await expect(page.locator('[data-mode=race]')).toContainText(`최고 ${time}`)
   await page.locator('[data-mode=race]').click()
   await page.waitForFunction(() => window.lowSun.phase === 'flying')
   const shown = await page.evaluate(() => {

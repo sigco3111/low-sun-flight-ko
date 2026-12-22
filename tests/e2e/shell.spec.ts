@@ -54,7 +54,7 @@ test('settings and sound are remembered', async ({ page }) => {
   await page.locator('#open-settings').click()
   await page.getByLabel('조종간을 당겨 상승').check()
   await page.getByLabel('낮음', { exact: true }).check()
-  await page.getByLabel('Volume').fill('0.3')
+  await page.getByLabel('음량').fill('0.3')
   await page.getByRole('button', { name: '완료' }).click()
   await expect.poll(() => page.evaluate(() => window.lowSun.audio.running)).toBe(true)
   await page.keyboard.press('m')

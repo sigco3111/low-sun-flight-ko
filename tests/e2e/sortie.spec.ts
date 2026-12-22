@@ -15,10 +15,10 @@ test('win a sortie and keep the score', async ({ page }) => {
     }
     g.advance(4)
   })
-  await expect(page.locator('#result-title')).toHaveText('Sky is yours')
-  await expect(page.locator('#result-note')).toContainText('16 shot down')
+  await expect(page.locator('#result-title')).toHaveText('공중전 승리')
+  await expect(page.locator('#result-note')).toContainText('16기 격추')
   await openMenu(page)
-  await expect(page.locator('[data-mode=sortie]')).toContainText('Best 3100')
+  await expect(page.locator('[data-mode=sortie]')).toContainText('최고 3100')
 })
 
 test('an abandoned race cannot replace the result of a sortie', async ({ page }) => {
@@ -37,7 +37,7 @@ test('an abandoned race cannot replace the result of a sortie', async ({ page })
     }
     g.advance(4)
   })
-  await expect(page.locator('#result-title')).toHaveText('Sky is yours')
+  await expect(page.locator('#result-title')).toHaveText('공중전 승리')
 })
 
 test('lose a sortie', async ({ page }) => {
@@ -49,7 +49,7 @@ test('lose a sortie', async ({ page }) => {
     g.combat!.hurt(200, g.flight.pos)
     g.advance(3)
   })
-  await expect(page.locator('#result-title')).toHaveText('Shot down')
+  await expect(page.locator('#result-title')).toHaveText('격추당했어요')
   await page.locator('#retry').click()
   await page.waitForFunction(
     () => window.lowSun.phase === 'flying' && window.lowSun.combat!.health === 100,
